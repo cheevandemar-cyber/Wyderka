@@ -13,85 +13,106 @@
 :root{
   --bg:#140e28;--panel:#241c45;--panel2:#2b2350;--line:#5b4aa8;
   --accent:#ffb84d;--accent2:#6a4bd8;--text:#f4efff;--muted:#b9aee0;
-  --ok:#4fd88a;--bad:#ff5a5a;box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --ok:#4fd88a;--bad:#ff5a5a;
 }
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--text);
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  height:100%;margin:0;background:var(--bg);color:var(--text);
   font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
-  overflow:hidden;touch-action:none;user-select:none;
-  -webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-canvas{position:fixed;inset:0;display:block}
-#u{position:fixed;inset:0;overflow:auto;background:rgba(20,14,40,.96);
-  padding:16px 14px 160px;text-align:center;touch-action:pan-y;-webkit-overflow-scrolling:touch}
-h1,h2,h3{margin:10px 0;line-height:1.2}
-h2{font-size:22px}h3{font-size:17px;color:var(--muted)}
-button{min-height:48px;font:inherit;color:#fff;background:var(--panel2);
-  border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:5px;
+  overflow:hidden;user-select:none;overscroll-behavior:none;
+  touch-action:none;
+}
+canvas#c{position:fixed;inset:0;display:block;z-index:0}
+
+/* --- UKŁAD MENU (FLEX) --- */
+#u{
+  position:fixed;inset:0;z-index:10;
+  display:none;flex-direction:column;
+  background:var(--bg);
+  padding-top:env(safe-area-inset-top,0px);
+}
+#u.act{display:flex}
+
+.menu-scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:16px 14px 24px;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
+
+/* --- ZNAKI I PRZYCISKI --- */
+h1,h2,h3{margin:10px 0;line-height:1.2;text-align:center}
+h2{font-size:22px}h3{font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+button{
+  min-height:48px;font:inherit;color:#fff;background:var(--panel2);
+  border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:4px;
   transition:transform .08s,background .15s,border-color .15s,opacity .15s;
-  cursor:pointer;-webkit-user-select:none}
+  cursor:pointer;outline:none;
+}
 button:active{transform:scale(.97)}
 button.on{background:var(--accent2);border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,184,77,.25)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.big{background:linear-gradient(180deg,#e8892b,#c96a12);border-color:var(--accent);
-  font-size:19px;font-weight:700;letter-spacing:.3px;min-height:56px;width:100%;max-width:420px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.big{
+  background:linear-gradient(180deg,#e8892b,#c96a12);border-color:var(--accent);
+  font-size:19px;font-weight:700;letter-spacing:.3px;min-height:56px;width:100%;max-width:420px;margin:0;
+}
 .g{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.card{min-width:92px}
-.row{background:var(--panel2);border-radius:14px;margin:8px auto;padding:12px;
+.row{
+  background:var(--panel2);border-radius:14px;margin:8px auto;padding:12px;
   max-width:460px;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.25);
-  border:1px solid rgba(255,255,255,.05)}
+  border:1px solid rgba(255,255,255,.05);
+}
 .row.ok{border:2px solid var(--accent);box-shadow:0 0 18px rgba(255,184,77,.2)}
 .row.f{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
-.tabs b{margin-left:8px}
-#pv{width:100%;max-width:360px;border-radius:16px;border:2px solid var(--line);
-  display:block;margin:0 auto;background:#0f0a20}
-.sticky{position:fixed;left:0;right:0;bottom:60px;padding:12px 14px;
-  padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(transparent,var(--bg) 35%);z-index:4;
-  display:flex;justify-content:center;pointer-events:none}
-.sticky button{pointer-events:auto}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  background:rgba(36,28,69,.98);z-index:5;backdrop-filter:blur(6px);
-  border-top:1px solid rgba(255,255,255,.06)}
-.nv{flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px;
-  border-radius:0;margin:0;border:0;border-top:3px solid transparent;
-  background:transparent;padding:8px 2px;min-height:60px}
-.nv span{font-size:24px;line-height:1}
-.nv.on{border-top-color:var(--accent);background:rgba(58,47,107,.9);color:#fff}
-.top{display:flex;justify-content:space-between;align-items:center;
-  font-size:19px;padding:6px 10px;margin:-16px -14px 8px;padding-top:14px;
-  background:transparent}
-.body{padding-bottom:8px}
-.mp{display:flex;align-items:center;gap:8px}
-.mp>div{flex:1;min-width:0}
-.ar{width:52px;height:92px;font-size:24px;padding:0;margin:0;
-  background:var(--panel2);border-radius:14px}
-.seg{display:flex;gap:4px}
-.seg button{flex:1;margin:2px;font-size:16px;min-height:52px}
-.hs{display:flex;overflow-x:auto;gap:8px;padding:6px 2px;touch-action:pan-x;scrollbar-width:thin}
-.hs button{flex:0 0 128px;margin:0;min-height:56px;font-size:13px;padding:8px 10px;
-  text-align:left;line-height:1.25}
-.mn{margin:10px 0 4px;font-size:24px;font-weight:700}
-.opt{display:block;width:100%;max-width:440px;margin:10px auto;text-align:left;
-  font-size:16px;padding:14px 16px;min-height:60px}
-.hint{color:var(--muted);font-size:13px;margin:6px auto;max-width:440px}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;
-  background:rgba(255,184,77,.15);color:var(--accent);font-size:12px;
-  font-weight:700;margin-left:6px}
+
+/* --- SPECYFICZNE ELEMENTY --- */
+#pv{width:100%;max-width:360px;border-radius:16px;border:2px solid var(--line);display:block;margin:0 auto;background:#0f0a20}
+.mp{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px}
+.mp>div{flex:1;min-width:0;text-align:center}
+.ar{width:48px;height:88px;font-size:22px;padding:0;margin:0;flex-shrink:0;background:var(--panel2);border-radius:14px}
+.seg{display:flex;gap:4px;max-width:420px;margin:0 auto}
+.seg button{flex:1;margin:0;font-size:15px;min-height:52px}
+
+.hs{display:flex;overflow-x:auto;gap:8px;padding:6px 0;touch-action:pan-x;scrollbar-width:thin;max-width:100%}
+.hs button{flex:0 0 128px;margin:0;min-height:56px;font-size:13px;padding:8px 10px;text-align:left;line-height:1.25}
+
+.mn{margin:8px 0 4px;font-size:22px;font-weight:700;text-align:center}
+.hint{color:var(--muted);font-size:13px;margin:6px auto;max-width:440px;text-align:center}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(255,184,77,.15);color:var(--accent);font-size:12px;font-weight:700;margin-left:6px}
 .bar{height:8px;border-radius:6px;background:#1b1436;overflow:hidden;margin-top:6px}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#6a4bd8,#ffb84d);
-  border-radius:6px}
-.maplist{display:flex;flex-direction:column;gap:6px;max-width:420px;margin:10px auto}
-.maplist button{display:flex;align-items:center;gap:10px;justify-content:flex-start;
-  width:100%;margin:0;text-align:left;font-size:15px;padding:10px 14px;min-height:48px}
-.maplist .num{display:inline-flex;align-items:center;justify-content:center;
-  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);
-  font-weight:700;font-size:14px;flex:0 0 28px}
-.maplist button.on .num{background:var(--accent);color:#1b1436}
-.maplist button.locked{opacity:.5}
-@media (max-width:380px){.mn{font-size:20px}h2{font-size:19px}button{font-size:15px}}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#6a4bd8,#ffb84d);border-radius:6px}
+
+.maplist{display:flex;flex-direction:column;gap:8px;max-width:420px;margin:10px auto}
+.maplist button{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;margin:0;text-align:left;font-size:16px;padding:10px 14px;min-height:54px;background:var(--panel2)}
+.maplist .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);font-weight:700;font-size:15px;flex:0 0 32px}
+.maplist button.on{border-color:var(--accent);background:var(--accent2)}
+.maplist button.on .num{background:var(--accent);color:#1b1430}
+.maplist button.locked{opacity:.5;background:#1b1430;border-color:#2b2350}
+
+.opt{display:block;width:100%;max-width:440px;margin:10px auto;text-align:left;font-size:16px;padding:14px 16px;min-height:60px}
+
+/* --- DOLNY PASEK I START --- */
+.menu-footer{
+  background:var(--bg);
+  border-top:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;display:flex;flex-direction:column;
+}
+.start-wrap{
+  padding:12px 14px;
+  display:flex;justify-content:center;
+}
+.nav{
+  display:flex;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  background:rgba(36,28,69,.98);z-index:5;
+}
+.nv{
+  flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px;
+  border-radius:0;margin:0;border:0;border-top:3px solid transparent;
+  background:transparent;padding:8px 2px;min-height:60px;
+}
+.nv span{font-size:24px;line-height:1;margin-bottom:2px}
+.nv.on{border-top-color:var(--accent);background:rgba(58,47,107,.9);color:#fff}
 </style>
 <script>
 /* ===== IKONA PWA rysowana na canvasie -> dataURL ===== */
@@ -140,7 +161,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   const l=document.createElement('link');l.rel='manifest';l.href=murl;document.head.appendChild(l);
 
   if('serviceWorker' in navigator){
-    const sw=`const C='wydra-v5';
+    const sw=`const C='wydra-v6';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
 self.addEventListener('fetch',e=>{
@@ -166,8 +187,8 @@ rs();addEventListener('resize',rs);addEventListener('orientationchange',()=>setT
 let S={gold:0,shop:{},clear:{},sel:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('ws1')||'{}'))}catch(e){}
 const sv=()=>{try{localStorage.setItem('ws1',JSON.stringify(S))}catch(e){}};
-const ui=h=>{U.innerHTML=h;U.style.display='block'};
-const hide=()=>U.style.display='none';
+const ui=h=>{U.innerHTML=h;U.classList.add('act')};
+const hide=()=>U.classList.remove('act');
 
 const MAPS=[['Sala Kinowa','🎬'],['Stary Las','🌲'],['Muzeum Kolejnictwa','🚂'],['Wystawa Motyli','🦋'],['Wydmy','🏜️']],
 DF=['Łatwy','Normalny','Trudny'],DH=[.8,1,1.7],DS=[.8,1,1.3],DUR=150;
@@ -231,10 +252,16 @@ function mv(d){sm=mod(sm+d,5);menu()}
 
 function menu(t){
   if(t!=null)tb=t;
-  const sT=U.scrollTop, sL=($('.hs')||{}).scrollLeft||0;
+  // Zachowanie pozycji przewinięcia
+  const sc=$('.menu-scroll'); const sT=sc?sc.scrollTop:0;
+  const hs=$('.hs'); const sL=hs?hs.scrollLeft:0;
+
   const nav=[['🎮','Graj'],['🛒','Sklep'],['🏆','Osiągnięcia']].map((n,i)=>
     `<button class="nv ${i==tb?'on':''}" onclick="menu(${i})"><span>${n[0]}</span>${n[1]}</button>`).join('');
-  let h=`<div class=top><b>🦦 Wydra</b><b>💰 ${S.gold}</b></div><div class=body>`;
+  
+  // Główna treść (przewijalna)
+  let h=`<div class=menu-scroll><div style="display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:19px;margin-bottom:12px"><b>🦦 Wydra</b><b>💰 ${S.gold}</b></div>`;
+  
   if(tb==0){
     const o=mu(sm);
     h+=`<div class=mp>
@@ -261,7 +288,7 @@ function menu(t){
     <div class=seg>`+DF.map((n,i)=>`<button class="${i==sd?'on':''}" onclick="sd=${i};menu()">${n}${S.clear[sm+'-'+i]?' ✓':''}</button>`).join('')+`</div>
     <h3>Zaklęcie startowe: <span style="color:${SP[S.sel][1]}">${SP[S.sel][0]}</span></h3>
     <div class=hs>`+SP.map((s,i)=>un(i)?`<button class="${i==S.sel?'on':''}" style="border-top:5px solid ${s[1]}" onclick="S.sel=${i};menu()">${s[0]}</button>`:'<button disabled>🔒</button>').join('')+`</div>
-    <div class=sticky><button class="big" style="margin:0;${o?'':'opacity:.4'}" ${o?'':'disabled'} onclick=go()>▶ START</button></div>`;
+    `;
   } else if(tb==1){
     h+='<h3>Ulepszenia na stałe</h3>';
     SH.forEach(s=>{
@@ -278,17 +305,30 @@ function menu(t){
       const r=1+m*3+d,o=S.clear[m+'-'+d],v=mu(m);
       h+=`<div class="row ${o?'ok':''}">
         <b>${o?'🏆':'🔒'} ${v?`Ukończ: ${M[0]} (${D})`:'???'}</b>
-        <div class=hint>${o?`Nagroda: ${SP[r][0]} + ${IT[r]}`:'Nagroda ukryta'}</div>
+        <div class=hint style="text-align:left">${o?`Nagroda: ${SP[r][0]} + ${IT[r]}`:'Nagroda ukryta'}</div>
       </div>`;
     }));
     h+='<h3>Księga zaklęć</h3><div class=g>';
     h+=SP.map((s,i)=>`<div class=row style="width:46%;border-left:6px solid ${un(i)?s[1]:'#444'}">${un(i)?s[0]+'<br><small style="color:var(--muted)">'+IT[i]+'</small>':'❓'}</div>`).join('');
     h+='</div>';
   }
-  ui(h+`</div><nav class=nav>${nav}</nav>`);
+  h+=`</div>`;
+
+  // Dolny pasek (START + Nawigacja)
+  let footer = `<div class=menu-footer>`;
+  if(tb==0){
+    const o=mu(sm);
+    footer += `<div class=start-wrap><button class="big" ${o?'':'disabled'} onclick=go()>▶ START</button></div>`;
+  }
+  footer += `<nav class=nav>${nav}</nav></div>`;
+
+  ui(h+footer);
+
+  // Przywrócenie przewinięcia
+  const nsc=$('.menu-scroll'); if(nsc) nsc.scrollTop=sT;
+  const nhs=$('.hs'); if(nhs) nhs.scrollLeft=sL;
+  
   pv();
-  U.scrollTop=sT;
-  const hs2=$('.hs');if(hs2)hs2.scrollLeft=sL;
 }
 function buy(k,c){S.gold-=c;S.shop[k]=lv(k)+1;sv();menu()}
 
@@ -310,7 +350,7 @@ addEventListener('keyup',e=>key[e.key.toLowerCase()]=0);
 let J=null,jv={x:0,y:0};
 C.addEventListener('pointerdown',e=>{
   if(!G||G.over)return;
-  if(e.clientX>W-64&&e.clientY<64){G.pause=1;ui('<h2>Pauza</h2><button class=big onclick="G.pause=0;hide()">Wznów</button><br><button onclick="G=null;menu()">Zakończ bieg</button>');return}
+  if(e.clientX>W-64&&e.clientY<64){G.pause=1;ui('<h2>Pauza</h2><div style="padding:20px"><button class=big onclick="G.pause=0;hide()">Wznów</button><br><br><button onclick="G=null;menu()">Zakończ bieg</button></div>');return}
   J={id:e.pointerId,x:e.clientX,y:e.clientY};jv={x:0,y:0};
 });
 C.addEventListener('pointermove',e=>{
@@ -361,7 +401,7 @@ function lu(){
   o=o.sort((a,b)=>(b.t=='evo')-(a.t=='evo')||Math.random()-.5).slice(0,3);
   if(o.length<3)o.push({t:'heal',tx:'❤ Ulecz 30%'});
   G.o=o;
-  ui(`<h2>Poziom ${G.lv}!</h2><div class=hint>Wybierz ulepszenie</div>`+o.map((x,k)=>`<button class="opt" onclick=pick(${k})>${x.tx}</button>`).join(''));
+  ui(`<div class=menu-scroll><h2>Poziom ${G.lv}!</h2><div class=hint>Wybierz ulepszenie</div>`+o.map((x,k)=>`<button class="opt" onclick=pick(${k})>${x.tx}</button>`).join('')+'</div>');
 }
 function pick(k){
   const o=G.o[k];
@@ -381,10 +421,12 @@ function end(w){
   const Gref=G;
   setTimeout(()=>{
     if(G!==Gref)return;
-    ui(`<h2>${w?'Zwycięstwo! 🎉':'Pokonana...'}</h2>
+    ui(`<div class=menu-scroll>
+      <h2>${w?'Zwycięstwo! 🎉':'Pokonana...'}</h2>
       <p>Pokonani: <b>${Gref.k}</b> · Poziom <b>${Gref.lv}</b> · 💰 +${Gref.gold}</p>${r}
-      <button class=big onclick=pl()>Zagraj ponownie</button>
-      <button onclick="G=null;menu()">Menu</button>`);
+      <button class=big style="margin:20px auto;display:block;" onclick=pl()>Zagraj ponownie</button>
+      <button onclick="G=null;menu()">Menu</button>
+    </div>`);
   },700);
 }
 
