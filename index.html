@@ -23,7 +23,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);
   -webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 canvas{position:fixed;inset:0;display:block}
 #u{position:fixed;inset:0;overflow:auto;background:rgba(20,14,40,.96);
-  padding:16px 14px 96px;text-align:center;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+  padding:16px 14px 160px;text-align:center;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 h1,h2,h3{margin:10px 0;line-height:1.2}
 h2{font-size:22px}h3{font-size:17px;color:var(--muted)}
 button{min-height:48px;font:inherit;color:#fff;background:var(--panel2);
@@ -46,8 +46,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .tabs b{margin-left:8px}
 #pv{width:100%;max-width:360px;border-radius:16px;border:2px solid var(--line);
   display:block;margin:0 auto;background:#0f0a20}
-.sticky{position:sticky;bottom:78px;padding:12px 0;margin-top:8px;
-  background:linear-gradient(transparent,var(--bg) 55%)}
+.sticky{position:fixed;left:0;right:0;bottom:60px;padding:12px 14px;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(transparent,var(--bg) 35%);z-index:4;
+  display:flex;justify-content:center;pointer-events:none}
+.sticky button{pointer-events:auto}
 .nav{position:fixed;left:0;right:0;bottom:0;display:flex;
   padding-bottom:env(safe-area-inset-bottom,0px);
   background:rgba(36,28,69,.98);z-index:5;backdrop-filter:blur(6px);
@@ -137,7 +140,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
   const l=document.createElement('link');l.rel='manifest';l.href=murl;document.head.appendChild(l);
 
   if('serviceWorker' in navigator){
-    const sw=`const C='wydra-v4';
+    const sw=`const C='wydra-v5';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
 self.addEventListener('fetch',e=>{
@@ -258,7 +261,7 @@ function menu(t){
     <div class=seg>`+DF.map((n,i)=>`<button class="${i==sd?'on':''}" onclick="sd=${i};menu()">${n}${S.clear[sm+'-'+i]?' ✓':''}</button>`).join('')+`</div>
     <h3>Zaklęcie startowe: <span style="color:${SP[S.sel][1]}">${SP[S.sel][0]}</span></h3>
     <div class=hs>`+SP.map((s,i)=>un(i)?`<button class="${i==S.sel?'on':''}" style="border-top:5px solid ${s[1]}" onclick="S.sel=${i};menu()">${s[0]}</button>`:'<button disabled>🔒</button>').join('')+`</div>
-    <div class=sticky><button class=big ${o?'':'disabled'} onclick=go()>▶ START</button></div>`;
+    <div class=sticky><button class="big" style="margin:0;${o?'':'opacity:.4'}" ${o?'':'disabled'} onclick=go()>▶ START</button></div>`;
   } else if(tb==1){
     h+='<h3>Ulepszenia na stałe</h3>';
     SH.forEach(s=>{
