@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#140e28"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>Wydra: Survivors</title>
+<title>Wydra: Przetrwanie</title>
 <meta name="claude:search" content="Mobilna gra survivorsowa po polsku, w której sterujesz wydrą i odpierasz fale wrogów zaklęciami. Wybierasz mapę, poziom trudności i zaklęcie startowe, zbierasz doświadczenie, ewoluujesz zaklęcia i kupujesz ulepszenia za złoto. Przypomina Vampire Survivors.">
 <style>
 :root{--bg:#140e28;--p2:#2b2350;--line:#5b4aa8;--ac:#ffb84d;--ac2:#6a4bd8;--mut:#b9aee0}
@@ -399,7 +399,7 @@ function showReward() {
     <div style="border: 4px dashed var(--ac); border-radius: 20px; padding: 30px 20px; max-width: 360px; margin: auto; background: rgba(255,184,77,0.1);">
       <h1 style="font-size: 28px; margin: 0 0 10px 0; color: var(--ac);">🎫 VOUCHER</h1>
       <h2 style="margin: 0 0 20px 0; color: #fff; font-size: 22px;">Masaż całego ciała</h2>
-      <p style="font-size: 16px; margin-bottom: 20px;">Gratulacje! Ukończyłaś wszystkie osiągnięcia w grze Wydra: Survivors.</p>
+      <p style="font-size: 16px; margin-bottom: 20px;">Gratulacje! Ukończyłeś wszystkie osiągnięcia w grze Wydra: Przetrwanie.</p>
       <div style="border-top: 1px solid var(--ac); padding-top: 10px; font-size: 12px; color: var(--mut);">Kod: <b>WYDRA-MASAZ-2026</b></div>
     </div>
     <button class="big" style="margin-top: 20px; background: #4fd88a; border-color: #fff;" onclick="menu(2)">Zamknij</button>
@@ -442,6 +442,12 @@ function getItemStats(){
     extraDmg: has(5)*1 + up(5)*1,
     goldMult: 1 + has(6)*0.20 + up(6)*0.05
   };
+}
+
+function getGoldBonusMult(){
+  if(!G) return 1;
+  const steps = Math.floor(G.t / 30);
+  return Math.max(1, 1.5 - steps * 0.1);
 }
 
 function go(){
@@ -542,7 +548,7 @@ function kill(e){
   if(e.lastSrc==='light')bump('light');else if(e.lastSrc==='gull')bump('gull');
   const vb=e.isBoss?8:(e.varType=='elite'?1.55:e.varType=='swift'?1.2:1), ist=getItemStats();
   G.Gm.push({x:e.x,y:e.y,v:e.xp*vb*(1+Math.min(.6,G.t/250)+G.d*.12)});
-  G.gold+=Math.floor(e.xp*.02*vb*G.gm*ist.goldMult*DG[G.d]+Math.random());
+  G.gold+=Math.floor(e.xp*.02*vb*G.gm*ist.goldMult*DG[G.d]*getGoldBonusMult()+Math.random());
   G.k++;
   S.totalKills++;
   if(e.isStoneFace){
